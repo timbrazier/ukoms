@@ -137,6 +137,7 @@ a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:1px}
 
 /* Footer */
 .site-footer{padding-block:50px 28px}
+main:has(>.blue:last-child)+.site-footer{border-top:1px solid rgba(255,255,255,.35)}
 
 @media (max-width:767px){
   .logo img{width:120px}

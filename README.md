@@ -22,6 +22,10 @@ Add the custom domain on the same page.
 
 ## Contact form
 
+The form is currently removed from every page. To put it back, copy the "Work with us" section from
+`git show 1e00c92:index.html` (also in `our-services.html` and `contact-us.html` at that commit).
+The script and styles for it are still in place.
+
 Messages go to info@ukoms.co.uk through [FormSubmit](https://formsubmit.co), a free service with no account.
 The first message sent from the site triggers an activation email to that address. Someone must click the link
 in it before messages are delivered. To change the address, edit `CONTACT_EMAIL` in `assets/js/main.js` and the
