@@ -39,7 +39,7 @@ About us and Steve Davies's profile are hidden for now. To bring the files back:
 git checkout 0371907 -- about-us.html steve-davies.html
 ```
 
-Those copies have the current address, and About us has no contact form. Then add the About us link back to the
+Those copies have the current address, and About us has no contact form. Update their copyright year, then add the About us link back to the
 menu on each page, and the "Meet the team" button to the home page.
 
 ## Editing
