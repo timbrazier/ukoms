@@ -1,10 +1,6 @@
-/* ------------------------------------------------------------------
-   Contact form: paste the URL from a form service (e.g. Formspree)
-   between the quotes to have messages delivered by email. While this
-   is empty, the form opens the visitor's own email app instead.
-------------------------------------------------------------------- */
-const FORM_ENDPOINT = '';
+/* Messages are delivered by FormSubmit (formsubmit.co) to this address */
 const CONTACT_EMAIL = 'info@ukoms.co.uk';
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 document.documentElement.classList.add('js');
 
@@ -30,19 +26,15 @@ if (form) {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = new FormData(form);
-    if (data.get('_gotcha')) return; // filled in only by spam bots
-    if (!FORM_ENDPOINT) {
-      const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}`;
-      location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Website enquiry')}&body=${encodeURIComponent(body)}`;
-      status.textContent = `Your email app should now open with your message ready to send. If it doesn’t, please email ${CONTACT_EMAIL}.`;
-      return;
-    }
+    if (data.get('_honey')) return; // filled in only by spam bots
     const btn = form.querySelector('button');
     btn.disabled = true;
     status.textContent = 'Sending…';
     try {
       const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(res.status);
+      const result = await res.json();
+      // FormSubmit can answer 200 with success "false", e.g. before the address is activated
+      if (!res.ok || String(result.success) !== 'true') throw new Error(result.message);
       form.reset();
       status.textContent = 'Thank you. Your message has been sent.';
     } catch {

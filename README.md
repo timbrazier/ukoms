@@ -2,7 +2,7 @@
 
 A static site: plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
-- `index.html`, `about-us.html`, `our-services.html`, `contact-us.html`, `steve-davies.html`, `404.html`
+- `index.html`, `our-services.html`, `contact-us.html`, `404.html`
 - `assets/css/styles.css`: colours, type sizes and spacing are variables at the top
 - `assets/js/main.js`: mobile menu, contact form, hero animation
 - `assets/fonts/`: Poppins, self-hosted (SIL Open Font License)
@@ -22,11 +22,23 @@ Add the custom domain on the same page.
 
 ## Contact form
 
-GitHub Pages cannot send email. Until `FORM_ENDPOINT` at the top of `assets/js/main.js` is set, Send opens
-the visitor's own email app, addressed to info@ukoms.co.uk. To have messages delivered directly, create a form
-with a service such as Formspree and paste its URL there.
+Messages go to info@ukoms.co.uk through [FormSubmit](https://formsubmit.co), a free service with no account.
+The first message sent from the site triggers an activation email to that address. Someone must click the link
+in it before messages are delivered. To change the address, edit `CONTACT_EMAIL` in `assets/js/main.js` and the
+form `action` in each HTML file.
+
+## Hidden pages
+
+About us and Steve Davies's profile are hidden for now. To bring the files back:
+
+```bash
+git checkout 0371907 -- about-us.html steve-davies.html
+```
+
+Those copies have the current address, and About us has no contact form. Then add the About us link back to the
+menu on each page, and the "Meet the team" button to the home page.
 
 ## Editing
 
-The header and footer are repeated in every HTML file, so change the address or copyright line in all six.
+The header and footer are repeated in every HTML file, so change the address or copyright line in all of them.
 The address also appears in the body of `contact-us.html`.
